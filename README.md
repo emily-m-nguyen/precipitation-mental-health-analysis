@@ -53,7 +53,3 @@ Additional factors, such as socioeconomic conditions, healthcare accessibility, 
 
 - Emily Nguyen
 - Judy Ko
-
----
-
-Developed as part of an undergraduate data science course at the University of Washington.
