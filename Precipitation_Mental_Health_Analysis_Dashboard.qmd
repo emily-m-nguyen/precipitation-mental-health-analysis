@@ -5,6 +5,7 @@ format:
   dashboard:
     embed-resources: true
     theme: cosmo
+output-file: index.html
 ---
 # Overview
 
@@ -18,14 +19,16 @@ format:
 **3. What geographic patterns are associated with historical precipitation and anxiety and depression prevalence across the United States?**
 :::
 
-<img src="weather-mental.jpg"
+::: {.card title="Weather and Mental Well-Being"}
+<img src="images/weather-mental.jpg"
   width="400px"
   alt="An illustration of a woman surrounded by sunshine, storm clouds, lightning, and raindrop which represents the relationship between weather and mental well-being.">
+:::
 
 ## Row 2 {height=55%}
 
 ::: {.card title="Topical Overview"}
-The creation of our three big picture questions were influenced by, “Can Rain Cause Depression? Plus, 4 Ways to Relieve Those Rainy Day Blues” by Courtney Telloian claims that rain can make people sadder and more tired. In fact, in a 2020 study, researchers found that people were more likely to report symptoms of depression during cloudy and rainy weather. This background research led us to investigate the correlation between weather and people’s mood, since Seattle is a city known for its heavy rain. The link to this article is: <https://www.healthline.com/health/depression/depression-rain#effects-of-rain>
+Our three big picture questions were influenced by, “Can Rain Cause Depression? Plus, 4 Ways to Relieve Those Rainy Day Blues” by Courtney Telloian, which claims that rain can make people sadder and more tired. In fact, in a 2020 study, researchers found that people were more likely to report symptoms of depression during cloudy and rainy weather. This background research led us to investigate the correlation between weather and people’s mood, since Seattle is a city known for its heavy rain. The link to this article is: <https://www.healthline.com/health/depression/depression-rain#effects-of-rain>
 
 The links to the datasets we used are:\
 - Indicators of Anxiety and Depression: <https://data.cdc.gov/National-Center-for-Health-Statistics/Indicators-of-Anxiety-or-Depression-Based-on-Repor/8pt5-q6wp/data_preview>\
@@ -33,7 +36,7 @@ The links to the datasets we used are:\
 
 Investigating the relationship between historical precipitation and mental health prevalence across U.S. states is interesting because it allows us to explore whether long-term environmental conditions are associated with population-level mental health patterns. This analysis could provide a better understanding of how environmental conditions relate to public health and encourage further investigation into the relationship between climate and psychological well-being.
 
-However, the limitation is that finding a statistical relationship between precipitation and depression does not establish that precipitation actually causes depression. In reality, mental health is influenced by numerous factors beyond precipitation, including socioeconomic factors, demographic, and other environmental factors. Therefore, we need to avoid overstating the significance of precipitation while analyzing the datasets.
+However, the limitation is that finding a statistical relationship between precipitation and reported symptoms of mental health disorders does not establish that precipitation actually causes individuals to experience these symptoms. In reality, mental health is influenced by numerous factors beyond precipitation, including socioeconomic, demographic, and other environmental factors. Therefore, we need to avoid overstating the significance of precipitation while analyzing the datasets. State-level patterns also cannot be applied to individuals, since people within the same state vary widely.
 :::
 
 # Data Context
@@ -47,11 +50,11 @@ This dataset was downloaded from The Pudding on GitHub. The numbers in this data
 
 This data has 640 rows of observations, with each observation representing an individual weather station and 8 features (columns). These contain the annual precipitation and average annual precipitation from 640 weather stations across states in the U.S. between 2010 and 2019. Additionally, it includes the total precipitation recorded in 2019 as well for each station. This is a compelling dataset to analyze as it intentionally attempts to represent the amount of precipitation that people actually experience in an area, which is useful for our project as we are investigating whether historical precipitation patterns are associated with reported symptoms of depression across the United States.
 
-However, The Pudding excluded weather stations without sufficient recordings of precipitation, and stations that could not be matched to a nearby city or town. This could create potential geographic representation issues since not all areas of a state are accounted for or represented in the data. This could potentially affect the accuracy of each state's precipitation averages, especially if the weather stations are concentrated in certain areas of the state.
+However, the Pudding excluded weather stations without sufficient recordings of precipitation, and stations that could not be matched to a nearby city or town. This could create potential geographic representation issues since not all areas of a state are accounted for or represented in the data. This could potentially affect the accuracy of each state's precipitation averages, especially if the weather stations are concentrated in certain areas of the state.
 
 #### Data Documentation
 **Links to information about the columns of data set (code book)**:\
-<https://github.com/the-pudding/data/tree/master/rain\>
+<https://github.com/the-pudding/data/tree/master/rain>
 
 :::
 
@@ -60,7 +63,7 @@ However, The Pudding excluded weather stations without sufficient recordings of 
 
 The data comes from the Household Pulse Survey, which is about mental health in the U.S. The National Center for Health Statistics (NCHS) added select health questions to this experimental Census Bureau survey as part of an ongoing partnership. This is a reliable source as it is an official .gov source run by federal statistical agencies, with named sponsors, documented methods, and regular updates.
 
-This data presents the percentage of adults in the U.S. reporting a health outcome, such as symptoms of depressive disorder for one group (e.g. national, by age, by state) within a certain survey period. It is relevant to our first dataset, annual precipitation by state, because both can be compared at the state level. We want to see whether states with higher historical average precipitation tend to have higher or lower percentages of adults reporting symptoms of depression. Weather is often discussed in relation to mood, so this data could help us analyze if each states’ historical average precipitation has an impact on mental health.
+This data presents the percentage of adults in the U.S. reporting a health outcome, such as symptoms of depressive disorder for one group (e.g. national, by age, by state) within a certain survey period. It is relevant to our first dataset, annual precipitation by state, because both can be compared at the state level. We want to see whether states with higher historical average precipitation tend to have higher or lower percentages of adults reporting symptoms of depression. Weather is often discussed in relation to mood, so this data could help us analyze if each state's historical average precipitation has an impact on mental health.
 
 The dataset has 16,794 rows and 14 columns. Each row is an estimate for one indicator (e.g. "Symptoms of Depressive Disorder"), one group, one subgroup and one survey period. The survey period ranges from 2020 to 2024. The 'Value' column is the numeric type, which shows the estimated percentage of adults reporting symptoms. Moreover, the columns 'Low.CI' and 'High.CI' show the lower bound of the 95% confidence interval and the upper bound of the 95% confidence interval respectively.
 
@@ -68,7 +71,7 @@ There are many time periods in this dataset, spanning from April 2020 to Septemb
 
 #### Data Documentation
 **Links to information about the columns of data set (codebook)**:\
-<https://www.cdc.gov/nchs/covid19/pulse/mental-health.htm\>
+<https://www.cdc.gov/nchs/covid19/pulse/mental-health.htm>
 :::
 
 ## Row 2 {.tabset .flow}
@@ -87,8 +90,8 @@ library("maps")
 ::: {.card title="Loading Data"}
 ```{r}
 #| echo: true
-annual_precipitation_df <- read.csv("https://github.com/the-pudding/data/raw/refs/heads/master/rain/annual_precipitation.csv")
-CDC_anxiety_depression_df <- read.csv("~/Shared/AA-5/Indicators_of_Anxiety_or_Depression_Based_on_Reported_Frequency_of_Symptoms_During_Last_7_Days_20261113.csv")
+annual_precipitation_df <- read.csv("data/annual_precipitation.csv")
+CDC_anxiety_depression_df <- read.csv("data/mental_health.csv")
 ```
 ::: 
 
@@ -110,7 +113,7 @@ filtered_annual_precipitation_df <-
 
 ```{r}
 #| echo: true
-converted_state_names_df <- read.csv("https://docs.google.com/spreadsheets/d/e/2PACX-1vRE3puX_lH_jvWvTHgZEhMvcNhWYdojwoykbBjdplMjkUtvM4cygTPx5aJk-k83UHhbB_rxAd1xIcNE/pub?output=csv")
+converted_state_names_df <- read.csv("data/state_full_abbr.csv")
 ```
 
 ```{r}
@@ -121,7 +124,7 @@ filtered_annual_precipitation_df <-
 ```
 :::
 
-::: {.card title="Datset 1 Cleaning Explanation"}
+::: {.card title="Dataset 1 Cleaning Explanation"}
 **Selecting Relevant Columns**\
 `select(state, average, total19)`
 
@@ -133,7 +136,7 @@ To explain each selected column:\
 - `total19:` Total annual precipitation (inches) for each weather station in 2019 only.
 
 **Removing Puerto Rico**\
-`filter(state != “PR”)`
+`filter(state != "PR")`
 
 We filtered out the observation in the dataset associated with Puerto Rico as our research questions specifically focus on comparing U.S. states. 
 
@@ -141,7 +144,7 @@ We filtered out the observation in the dataset associated with Puerto Rico as ou
 
 `read.csv()` for `converted_state_names_df`
 
-`left_join(converted_state_names_df, by = “state”`
+`left_join(converted_state_names_df, by = "state")`
 
 The precipitation dataset identifies states using two-letter abbreviations whereas the mental health dataset identifies states using the state’s full name. This prevents us from directly joining the two datasets, using their existing state columns. In order to solve this issue, we created a lookup table, associating each state abbreviation with its corresponding full state name, allowing us to establish a consistent identifier variable across both datasets. We then joined the lookup table with the precipitation table, preparing the precipitation dataset for joining with the mental health dataset. 
 :::
@@ -315,7 +318,7 @@ ggplotly(scatterplot, tooltip = "text")
 
 ::: {.card title="Summary Statistics Code"}
 **Correlation Coefficients**\
-The scatterplot alone may not accurately represent the strength of a relationship, so we calculate the correlation coefficients which provides numerical values revealing whether precipitation has a strong, weak, positive, or negative association with the prevalence of anxiety and depression. 
+The scatterplot alone may not accurately represent the strength of a relationship, so we calculated the correlation coefficients which provides numerical values revealing whether precipitation has a strong, weak, positive, or negative association with the prevalence of anxiety and depression. 
 ```{r}
 #| echo: true
 #| output: false
@@ -343,7 +346,7 @@ anxiety_r_sq <-
   summary(anxiety_linear_fit)$r.squared
 ```
 **Slopes**\
-We calculated the slope of the anxiety and depression linear models in order to help us understand the predicted change in depression or anxiety prevalence if there were to be more precipitation inches received, whereas the correlation coefficient measures the actual strength and direction of the linear relationship.
+We calculated the slope of the anxiety and depression linear models to help us understand the predicted change in depression or anxiety prevalence if there were to be more precipitation inches received, whereas the correlation coefficient measures the actual strength and direction of the linear relationship.
 ```{r}
 #| echo: true
 #| output: false
@@ -357,19 +360,42 @@ anxiety_slope <-
 :::
 
 ## Row 2 {height=85%}
-
+::: {.card title="Precipitation vs. Anxiety and Depression Scatterplot"}
 ```{r}
 ggplotly(scatterplot, tooltip = "text")
 ```
+:::
 
 ### Column 2 {width=40%}
 
 #### Row 1 {height=35%}
 ::: {.card title="Visualization Method"}
-To visualize the relationship between historical average precipitations and rates of anxiety and depression, a scatter plot is the best fit. Scatter plots are optimal to show the correlation between two numeric values, and for our analysis we will be using the average annual precipitation numeric values and the percentages of anxiety and depressive disorder. Additionally, since each value we will be plotting is independent, a scatter plot is able to display these as independent points, allowing us to observe trends, outliers, and other relationships in our data.
+To visualize the relationship between historical average precipitation and rates of anxiety and depression, a scatterplot is the best fit. Scatterplots are optimal to show the correlation between two numeric values, and for our analysis we use the average annual precipitation numeric values and the percentages of anxiety and depressive disorder. Additionally, since each value we will be plotting is independent, a scatter plot is able to display these as independent points, allowing us to observe trends, outliers, and other relationships in our data.
 :::
 
 #### Row 2 {height=65% .tabset}
+::: {.card title="Summary Statistics" width="40%"}
+```{r}
+summary_statistics_df <- data.frame(
+  Statistic = c("Correlation", "R-squared", "Slope"),
+  Depression = c(
+    correlation_df$depression_r,
+    depression_r_sq,
+    depression_slope
+  ),
+  Anxiety = c(
+    correlation_df$anxiety_r,
+    anxiety_r_sq,
+    anxiety_slope
+  )
+)
+```
+
+```{r}
+knitr::kable(summary_statistics_df, digits = 4)
+```
+:::
+
 ::: {.card title="Summary Statistics Table Code" width="40%"}
 ```{r}
 #| echo: true
@@ -389,16 +415,10 @@ summary_statistics_df <- data.frame(
 ```
 :::
 
-::: {.card title="Summary Statistics" width="40%"}
-```{r}
-knitr::kable(summary_statistics_df, digits = 4)
-```
-:::
-
 ::: {.card title="Findings and Interpretation" width="40%"}
-The scatterplot of our datasets reveal no noticeable linear trend between historical average precipitation and anxiety or depression prevalence, despite both fitted linear model lines having slightly positive slopes. Additionally, states with similar precipitation levels show varying percentages of adults reporting symptoms of mental health disorders.
+The scatterplot reveals no noticeable linear trend between historical average precipitation and anxiety or depression prevalence. Despite both fitted linear model lines having slightly positive slopes of 0.0239 for the depression linear model and 0.0214 for the anxiety linear model, states with similar precipitation levels show varying percentages of adults reporting symptoms of mental health disorders.
 
-Based on our calculated summary statistics, the correlation coefficients of 0.1469 for depression and	0.1366 for anxiety indicate very weak positive linear relationships. Additionally, the R-squared values reveal that the historical average precipitation accounts for only 2.16% of the variation in depression prevalence and 1.87% of the variation in anxiety prevalence across the states. 
+Based on our calculated summary statistics, the correlation coefficients of 0.1469 for depression and 0.1366 for anxiety indicate very weak positive linear relationships. Additionally, the R-squared values reveal that the historical average precipitation accounts for only 2.16% of the variation in depression prevalence and 1.87% of the variation in anxiety prevalence across the states. 
 
 Overall, these statistical findings reveal that historical average precipitation is not a strong predictor of anxiety or depression prevalence across the United States. 
 :::
@@ -445,7 +465,7 @@ state_analysis_depression_anxiety_boxplot_df_long <-
 
 We used `pivot_longer` to reshape the data to a longer format. In the original data, anxiety and depression rates are in two separate columns. `ggplot2` maps one variable to the y-axis and uses a separate column to split plots into panels, so we stacked both rates into a single `rate` column with a `condition` column that identifies which one it is.
 
-Also, We used `recode()` to rename the original column names (avg_anxiety, avg_depression) to "Anxiety" and "Depression", so the titles are clear to readers who haven't seen our code.
+We also used `recode()` to rename the original column names (avg_anxiety, avg_depression) to "Anxiety" and "Depression", so the titles are clear to readers who haven't seen our code.
 :::
 
 ::: {.card title="Boxplot Code"}
@@ -460,12 +480,12 @@ ggplot(state_analysis_depression_anxiety_boxplot_df_long, aes(x = precip_group, 
        y = "Percent Reporting Symptoms",
        fill = "Precipitation")
 ```
-We used `geom_boxplot()` because our question is about how the distribution of rates differ across groups. A box plot shows the median, interquartile range, and outliers for each group, so we can compare values and variability at once.
+We used `geom_boxplot()` because our question is about how the distribution of rates differs across groups. A box plot shows the median, interquartile range, and outliers for each group, so we can compare values and variability at once.
 :::
 
 
 ## Row 2 {height=85%}
-
+::: {.card title="Boxplot of Rates by Precipitation Group"}
 ```{r}
 ggplot(state_analysis_depression_anxiety_boxplot_df_long, aes(x = precip_group, y = rate, fill = precip_group)) +
   geom_boxplot() +
@@ -475,6 +495,7 @@ ggplot(state_analysis_depression_anxiety_boxplot_df_long, aes(x = precip_group, 
        y = "Percent Reporting Symptoms",
        fill = "Precipitation")
 ```
+:::
 
 
 ### Column {width=40%}
@@ -500,15 +521,15 @@ The states with high precipitation show slightly higher median anxiety and depre
 ::: {.card title="Research Question & Purpose"}
 **What geographic patterns are associated with historical precipitation and anxiety and depression prevalence across the United States?**
 
-We want to explore whether geographic differences in historical precipitation correspond with differences in anxiety and depression prevalence and better understand how geographic location may relate to mental health outcomes.
+Geographic location is an important factor to consider while exploring the relationship between precipitation and mental health as both of these variables may vary across the United States due to geographic differences, or other factors attributed to location. We want to examine whether states that have similar historical precipitation levels have similar prevalence of anxiety and depression.
 :::
 
 ::: {.card title="Map Data"}
 **Obtain Geographic Map Data**\
-We obtained the geographic boundary data because our existing dataset does not include the coordinates necessary for us to construct state boundaries necessary for our map visualizations. Although our broader analysis examines the U.S. states, these geographic visualizations are limited to the contiguous United States due to the coverage of the geographic boundary dataset.
+We obtained the geographic boundary data because our existing dataset does not include the coordinates needed to draw state boundaries for our map visualizations. Although our broader analysis examines the U.S. states, these geographic visualizations are limited to the contiguous United States due to the coverage of the geographic boundary dataset.
 
 **Standardize State Names**\
-We converted state names to lowercase because the map boundaries dataset uses lowercase names. By converting them to lowercase, it allows us ensure that the observations from `state_analysis_depression_anxiety_df` can be matched correctly.
+We converted state names to lowercase because the map boundaries dataset uses lowercase names. By converting them to lowercase, it allows us to ensure that the observations from `state_analysis_depression_anxiety_df` can be matched correctly.
 ```{r}
 #| echo: true
 #| output: false
@@ -530,7 +551,8 @@ joined_map_df <-
 :::
 
 ::: {.card title="Precipitation Map Code"}
-**Creating Blank Theme**/
+
+**Creating Blank Theme**\
 Using a blank theme for our visualizations reduces the visual clutter for readers, allowing for more focus on the geographic patterns on the visualization.
 ```{r}
 #| echo: true
@@ -625,7 +647,7 @@ ggplotly(anxiety_map, tooltip = "text")
 ::: 
 
 ::: {.card title="Depression Map Code"}
-We created another map for depression to identify the geographic patterns in anxiety prevalence across states and compare them with regional precipitation patterns. We used a purple color gradient to distinguish states with lower and higher prevalence, while the hover text allows readers to see individual states and their corresponding measurements of precipitation, anxiety, and depression. 
+We created another map for depression to identify the geographic patterns in depression prevalence across states and compare them with regional precipitation patterns. We used a red and orange color gradient to distinguish states with lower and higher prevalence, with darker colors in red depicting higher percentages of depression and lighter shades of orange showing lower rates of depression. The hover text allows readers to see individual states and their corresponding measurements of precipitation, anxiety, and depression. 
 ```{r}
 #| echo: true
 #| output: false
@@ -648,8 +670,8 @@ depression_map <-
     color = "white"
   ) +
     scale_fill_continuous(
-      low = "red",
-      high = "orange"
+      low = "orange",
+      high = "red"
     ) +
     labs(
   fill = "Prevalence (%)"
@@ -689,40 +711,46 @@ ggplotly(anxiety_map, tooltip = "text")
 
 ## Row 3 {height="35%"}
 ::: {.card title="Visualization Method"}
-We chose to create three interactive chorpleth maps to visualize the geographic distribution of historical average precipitation, anxiety prevalence, and depression prevalence across the contiguous United States. Chorpleth maps are an effective data visualization method for this question because they utilize geographic boundaries and color gradients to communicate differences in each numerical value across regionsm making it easier to make observations about our data.
+We chose to create three interactive choropleth maps to visualize the geographic distribution of historical average precipitation, anxiety prevalence, and depression prevalence across the contiguous United States. Choropleth maps are an effective data visualization method for this question because they utilize geographic boundaries and color gradients to communicate differences in each numerical value across regions making it easier to make observations about our data.
 :::
 
 ::: {.card title="Findings and Interpretation"}
 #### Historical Precipitation\
-The historical average precipitation map reveals noticeable regional differences across the United States regarding the precipitation levels. States in the Southeast and Pacific Northwest generally have higher historical average precipitation, identified with darker blue shades on the map, while states in the Southwest generally experience lower precipitation levels, depicted by lighter shades of blue on the map. These patterns confirm that precipitation is not consistently the same level across regions. 
+The historical average precipitation map reveals that there are noticeable regional differences across the U.S. regarding the precipitation amounts, which is depicted by the many shades of blue across the map. States in the Southeast and Pacific Northwest generally have higher historical average precipitation with Washington and Oregon receiving 51.89 and 47.45 inches of precipitation, identified with darker blue shades on the map, while states in the Southwest generally experience lower precipitation levels ranging from about 12-16 inches of precipitation, depicted by the lighter shades of blue on the map. These patterns confirm that precipitation is not the same across states.
 
 #### Depression Prevalence\
-The depression map shows relatively higher percentages of adults reporting symptoms of depression in several Southern and Western states, such as Louisiana, Oaklahoma, and Nevada. In comparison, states in the norther Great Plains seem to exhibit lower percentages of depression. However, this distribution of depression prevalence does not consistently align with the distribution of historical precipitation.
+The depression map shows relatively higher percentages of adults reporting symptoms of depression in several Southern and Western states, such as Louisiana, Oklahoma, and Nevada. In comparison to these states, states in the northern Great Plains appear to show lower percentages of depression. However, this distribution of depression prevalence does not consistently align with the distribution of historical precipitation.
 
 #### Anxiety Prevalence\
-The anxiety map reveals geographic patterns similar findings as the depression map, with a relatively higher prevalence in Southern and Western states. Louisiana displays particularly high prevalence of anxiety, while states in the northern Great Plains, including North Dakota and South Dakota, exhibit lower prevalence of anxiety.
+The anxiety map reveals similar findings as the depression map, with a relatively higher prevalence in Southern and Western states. Louisiana displays particularly high prevalence of anxiety, while states in the northern Great Plains, including North Dakota and South Dakota, exhibit lower prevalence of anxiety, which does not align with the distribution of historical precipitation either.
 
 #### Overall Interpretation\
-Although some states with higher precipitation levels also experience higher anxiety and depression rates, this observation is not applicable across the United States. For example, Louisana experiences relatively high precipitation and mental health symptom prevalence, while Nevada experiences relatively low precipitation, but yields similarly high mental health symptom prevalence. 
+Although some states with higher precipitation levels also have higher anxiety and depression rates, this observation is not applicable across the entire United States. For example, Louisiana experiences relatively high precipitation and mental health symptom prevalence, while Nevada experiences relatively low precipitation, but yields similarly high mental health symptom prevalence, despite the precipitation being lower. 
 
-These geographic differences support our earlier findings that historical precipitation does not appear to have a strong relationship with anxiety or depression prevalence. There may be other factors such as socioeconomic conditions, access to healthcare, or demographic characteristics that may contribute to the geographic differences we observed that are not associated with the historical average precipitation. 
+These geographic differences and interpretations support our earlier findings that historical precipitation does not appear to have a strong relationship with anxiety or depression prevalence.
 :::
 # Coding Notes
 
 ## Row 1
 ::: {.card title="Basic Tools"}
 `mutate()` to create new columns, such as precipitation categories for the boxplots and lowercase state names for joining the geographic boundary dataset.
+
 `summarize()` with `group_by()` to calculate average historical precipitation and mental health prevalence by state, allowing each state to be represented by a single observation.
+
 `filter()` to retain relevant U.S. state-level observations and mental health indicators, including symptoms of anxiety and depression.
+
 `mean()` to calculate average annual precipitation across weather stations and average mental health prevalence across survey periods.
+
 `pivot_longer()` to combine `avg_anxiety` and `avg_depression` into a single `rate` column and a `condition` column, allowing us to compare their distributions using boxplots.
+
 `pivot_wider()` to transform mental health indicators into separate columns, simplifying the process of joining the datasets and accessing individual mental health measurements.
 :::
 
 ::: {.card title="Novel/Intermediate Tools and Tools Not Covered in Class"}
-Created the maps using `map_data()` and `geom_polygon()`. We used `map_data(“state”)` to load the outline of U.S. state boundaries as a data frame, and used `geom_polygon()` to draw those outlines as filled shapes.
+Created the maps using `map_data()` and `geom_polygon()`. We used `map_data("state")` to load the outline of U.S. state boundaries as a data frame, and used `geom_polygon()` to draw those outlines as filled shapes. Maps let us see regional clusters, such as the Southeast and Southwest that a scatterplot of state averages cannot show.
 
 `geom_boxplot()` and `ggplot2` were used to create a boxplot that compares the median, spread, and outliers of anxiety and depression rates across the Low, Moderate, and High precipitation groups, side by side in one view. We needed this because our question asks how rates differ among groups, and a box plot shows both the typical value and the variability of each group, which a bar chart of averages would hide.
+
 `{.tabset}` was used to make tabs within cards in order to organize related code, explanations, and visualizations. The row, column, and card format we learned in class did not allow us to switch between content in the same card. We learned how to implement tabsets by reviewing <https://quarto.org/docs/dashboards/layout.html>
 
 `lm()` was used to create linear models for anxiety and depression prevalence based on historical average precipitation, allowing us to identify the overall direction of each relationship.
@@ -741,7 +769,7 @@ We used `cut()` and `quantile()` in order to group the precipitation into Low, M
 
 `include.lowest = TRUE` makes the first interval include its lower boundary, so every state is assigned to a group. We needed this because our first breakpoint from quantile() is exactly the minimum value in the data. We learned it from <https://019b2dbc-0ac6-3185-aa9f-0bea50e3da6d.share.connect.posit.cloud/convert-numeric-to-categorical-by-binning.html>
 
-`knitr::kable()' was used to present our calculated summary statistics in a readable table. `data.frame()` did allow us to organize numerical values, but did not provide the correct format for our dashboard. We learned how to make this table from <https://www.geeksforgeeks.org/r-language/kable-method-in-r/>
+`knitr::kable()` was used to present our calculated summary statistics in a readable table. `data.frame()` did allow us to organize numerical values, but did not provide the correct format for our dashboard. We learned how to make this table from <https://www.geeksforgeeks.org/r-language/kable-method-in-r/>
 
 `cor()` was used to calculate the strength and direction of the linear relationships between historical precipitation and mental health prevalence. The scatterplot alone was not enough to provide us with a measurement of correlation. We used <https://www.geeksforgeeks.org/r-language/correlate-function-in-r/> to learn how to use it.
 
@@ -760,36 +788,40 @@ We used `cut()` and `quantile()` in order to group the precipitation into Low, M
 **Takeaway 2:** Differences by precipitation group are small. In the boxplot from Question 2, high-precipitation states had slightly higher median anxiety (about 28.8 vs. 27.2-27.5) and depression (about 22.6 vs. 21.6-21.7) rates than low and moderate states.
 
 
-**Takeaway 3:** The Southeast is wet and has high rates of depression. The Gulf Coast states (Louisiana, Mississippi, Alabama) have the highest precipitation (about 55 to 60+ inches) and also the highest depression prevalence. In this region, the precipitation and mental health maps line up. Yet, the Southwest is dry but also has high anxiety. Nevada, Arizona, and New Mexico have the lowest precipitation but still show high anxiety.
+**Takeaway 3:** The Southeast is wet and has high rates of depression, however this is an exception, and does not reflect the broader regional patterns across the U.S. The Gulf Coast states (Louisiana, Mississippi, Alabama) have the highest precipitation (about 55 to 60+ inches) and also the highest depression prevalence. In this region, the precipitation and mental health maps line up. Yet, the Southwest is dry but also has high anxiety. Nevada, Arizona, and New Mexico have the lowest precipitation but still show high anxiety.
+:::
+
+::: {.card title="Answering Our Big Picture Questions"}
+Our three big picture questions generally all point to the same conclusion. Historical average precipitation is weakly associated with anxiety and depression across states (correlations of about 0.15 and 0.14, with R-squared values around 2%). Additionally, states with low, moderate, and high precipitation have many overlapping rates, and high-precipitation states have slightly higher medians, which is not a very drastic difference. Lastly, the maps show that wet and high-rate regions line up in the Gulf Coast but not in other areas of the U.S., such as the Southwest which is particularly dry. Overall, these results conclude that historical precipitation is not a strong explanation for differences in mental health symptoms across states.
 :::
 
 ## Row 2 {height=50%}
 ::: {.card title="Data Exploration Evaluation"}
-We think our exploration may underestimate how strongly climate relates to mental health. The main reason is the state averages can hide variation within states. A state like Washington has both very wet and very dry areas, but is assigned one precipitation value after averaging. This measurement error tends to weaken or underestimate any real relationship.
+We think our exploration may underestimate how strongly climate relates to mental health. The main reason is that state averages can hide variation within states. A state like Washington has both very wet and very dry areas, but is assigned one precipitation value after averaging. This measurement error tends to weaken or underestimate any real relationship.
 
-Moreover, the confounding variables could push in either direction. Income, urbanization, age, and healthcare access differ by region and are not controlled for, so any association we see throughout this exploration could be over or underestimated.
+Moreover, confounding variables could push in either direction. Income, urbanization, age, and healthcare access differ by region and are not controlled for, so any association we see throughout this exploration could be overestimated or underestimated.
 
-Additionally, since the mental health dataset relies on self-reported symptoms, differences in survey participation and one's willingness to disclose symptoms may lead to an underestimation of anxiety and depression prevalence. In addition to this, the distribution of weather station being uneven across states may introduce a geographic sampling bias, as our calculated precipitation averages may not be accurately representative of each state's overall precipitation levels.
+Additionally, since the mental health dataset relies on self-reported symptoms, differences in survey participation and one's willingness to disclose symptoms may lead to an underestimation of anxiety and depression prevalence. In addition, the uneven distribution of weather stations across states may potentially introduce a geographic sampling bias, because our calculated precipitation averages may not be accurately representative of each state's overall precipitation levels.
 :::
 
 ::: {.card title="Alternative Directions in The Future"}
-In order to better answer our big picture questions, we could use county-level or city-level data instead of state averages, so that we can match precipitation to where people actually live. Moreover, we could also add other climate variables such as hours of sunshine or temperature, since sunlight or amount of daylight may matter more than precipitation. Lastly, we could look at seasonal patterns in rates and weather, rather than a single historical average. We thought that annual precipitation hides when the rain falls. Therefore, we would compare seasonal precipitation (e.g. Winter vs. Summer) with how anxiety and depression rates change across months or seasons within each region.
+In order to better answer our big picture questions, we could use county-level or city-level data instead of state averages, so that we can match precipitation to where people actually live. Moreover, we could also add other climate variables such as hours of sunshine or temperature, since sunlight or amount of daylight may matter more than precipitation. Lastly, we could look at seasonal patterns in rates and weather, rather than a single historical average. Annual precipitation hides when the rain falls, so we would compare seasonal precipitation (e.g. Winter vs. Summer) with how anxiety and depression rates change across months or seasons within each region.
 :::
 
 # Group Information
 
 ## Row 1 
 
-::: {.card title="Group Introduction" height="45%"}
-We are living in Seattle, and Seattle is the place often associated with rainy skies, cloudy days, and gloomy weather. Many people believe that rain can influence how people feel and what they think. When it rains, do people actually become sadder, or is this simply a stereotype we have come to associate with rainy days? 
+::: {.card title="Group Introduction" height="50%"}
+We are living in Seattle, a place that is often associated with rainy skies, cloudy days, and gloomy weather. Many people believe that rain can influence how people feel and what they think. When it rains, do people actually become sadder, or is this simply a stereotype we have come to associate with rainy days? 
 
 Living in a city where it rains often makes this question especially interesting. Rain can change how people experience their surroundings, like limited outdoor activities and a quieter atmosphere. Over time, most people associate cloudy skies with negative emotions and sunny days with happiness. However, does the weather truly influence our emotional well-being?
 
-Our project aims to investigate the correlation between historical precipitation across U.S. and mental health patterns of the residents over time. By comparing weather data with publicly available mental health indicators, we aim to explore whether precipitation coincides with emotional well-being or reported mental health outcomes.
+Our project aims to investigate the correlation between historical precipitation across the U.S. and mental health patterns of the residents over time. By comparing weather data with publicly available mental health indicators, we aim to explore whether precipitation coincides with emotional well-being or reported mental health outcomes.
 :::
 
 
-::: {.card title="Group Members" height="55%"}
-**Member 1:** Judy Ko (The Information School, University of Washington; yeonjk2@uw.edu) is interested in Informatics, Programming, and Data Science field. She came to this topic through her interest in investigating the real-life applications, such as the effect of weather on people. 
+::: {.card title="Group Members" height="50%"}
+**Member 1:** Judy Ko (The Information School, University of Washington; yeonjk2@uw.edu) is interested in Informatics, programming, and the data science field. She came to this topic through her interest in investigating the real-life applications, such as the effect of weather on people. 
 
-**Member 2:** Emily Nguyen (The Information School, University of Washington; emln@uw.edu) is interested in Informatics and data science with an application in health sciences. Her interest in using data to analyze and predict health trends led her to wonder how and if the environment, specifically the rain, can have an impact on one's mental health. 
+**Member 2:** Emily Nguyen (The Information School, University of Washington; emln@uw.edu) is interested in Informatics and data science with an application in public and global health. Her interest in using data to analyze and predict health trends led her to wonder how and if the environment, specifically the rain, can have an impact on one's mental health. 
