@@ -5,7 +5,7 @@ An interactive data analysis dashboard exploring the relationship between histor
 
 ## Live Dashboard
 
-[View the Interactive Dashboard](https://judy-1129.github.io/precipitation-mental-health-analysis/)
+[View the Interactive Dashboard](https://emily-m-nguyen.github.io/precipitation-mental-health-analysis/)
 
 ## Project Overview
 
